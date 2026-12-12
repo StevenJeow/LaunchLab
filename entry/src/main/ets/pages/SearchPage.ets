@@ -1,5 +1,6 @@
 import {router} from '@kit.ArkUI'
 import http from '@ohos.net.http'
+import { RocketStore } from '../services/RocketStore'
 
 /**
  * GET 请求，返回 JSON 对象
@@ -88,22 +89,18 @@ struct SearchPage{
 
   async loadData(): Promise<void> {
     try {
-      const data = await getJson<RocketResponse>(url)
-      this.allRockets = data.rockets
-      this.results = data.rockets
+      await RocketStore.ensure(getContext(this))
+      this.allRockets = RocketStore.getAll()
+      this.results = RocketStore.getAll()
     } catch (e) {
-      console.error(`加载失败: ${e}`)
+      console.error('加载失败: ' + (e as Error).message)
     } finally {
       this.loading = false
     }
   }
 
   doSearch(kw: string): void {
-    const k = kw.trim().toLowerCase()
-    this.results = k
-      ? this.allRockets.filter(r =>
-      r.name.toLowerCase().includes(k) || r.nameEn.toLowerCase().includes(k))
-      : this.allRockets
+    this.results = RocketStore.search(kw)
   }
   build() {
     Column(){
@@ -187,6 +184,9 @@ struct SearchPage{
               .padding(12)
               .backgroundColor($r('sys.color.comp_background_secondary'))
               .borderRadius(12)
+              .onClick(() => {
+                router.pushUrl({ url: 'pages/RocketDetailPage', params: { id: item.id } })
+              })
             }
           }, (item: RocketItem) => item.id)
         }
