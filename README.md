@@ -139,6 +139,7 @@ hdc install -r entry/build/default/outputs/default/entry-default-signed.hap
 ## 作者
 
 **Steven Jeow**
+Email:stevenjeow@gmail.com
 
 ## 许可
 
