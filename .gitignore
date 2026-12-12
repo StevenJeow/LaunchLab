@@ -1,0 +1,27 @@
+# 鸿蒙编译产物
+/oh_modules
+**/oh_modules
+/.hvigor
+**/.hvigor
+/build
+**/build
+/.cxx
+**/.cxx
+/.idea
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/oh-package-lock.json5
+
+# 签名与本地配置
+**/build-profile.json5.bak
+local.properties
+*.p12
+*.cer
+*.p7b
+*.keystore
+
+# 系统
+.DS_Store
+Thumbs.db
