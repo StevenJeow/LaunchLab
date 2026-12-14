@@ -3,7 +3,7 @@ import { preferences } from '@kit.ArkData'
 import { common } from '@kit.AbilityKit'
 import { Rocket, RocketFile } from '../model/Rocket'
 
-const DATA_URL: string = 'https://stevenjeow.github.io/launchlab-data/data/rockets.json'
+const DATA_URL: string = 'https://data.launchlab.stevenjeow.com/data/rockets.json'
 const STORE_NAME: string = 'launchlab_cache'
 const KEY_JSON: string = 'rockets_json'
 const KEY_TIME: string = 'rockets_time'

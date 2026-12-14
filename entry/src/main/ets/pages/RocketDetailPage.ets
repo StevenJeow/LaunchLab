@@ -1,6 +1,7 @@
 import { router } from '@kit.ArkUI'
 import { Rocket } from '../model/Rocket'
 import { RocketStore } from '../services/RocketStore'
+import { display } from '@kit.ArkUI'
 
 @Entry
 @Component
@@ -39,15 +40,19 @@ struct RocketDetailPage {
   }
   build() {
     Column(){
-      Row(){
+      Stack({ alignContent: Alignment.BottomStart }){
+        Image(this.rocket?.imageUrl)
+          .width('100%')
+          .aspectRatio(3 / 4)
+          .objectFit(ImageFit.Cover)
         Button({type:ButtonType.Circle}){
           SymbolGlyph($r('sys.symbol.chevron_left'))
             .fontSize(22)
-            .fontColor(['#000'])
+            .fontColor(['#fff'])
         }
         .width(40).height(40)
-        .backgroundColor($r('sys.color.comp_background_tertiary'))
-        .margin({left:12,right:8})
+        .backgroundColor('rgba(0,0,0,0.35)')
+        .position({ left: 12, top: 34 })
         .onClick(()=>router.back())
 
       }

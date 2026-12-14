@@ -41,7 +41,7 @@
 型号数据来自独立维护的静态数据仓库，以 JSON 形式托管在 GitHub Pages：
 
 ```
-https://stevenjeow.github.io/launchlab-data/data/rockets.json
+https://data.launchlab.stevenjeow.com/data/rockets.json
 ```
 
 当前收录 **50 个火箭型号**，字段包含：
@@ -139,6 +139,7 @@ hdc install -r entry/build/default/outputs/default/entry-default-signed.hap
 ## 作者
 
 **Steven Jeow**
+
 Email:stevenjeow@gmail.com
 
 ## 许可

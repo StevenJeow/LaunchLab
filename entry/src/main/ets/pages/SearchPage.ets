@@ -60,7 +60,7 @@ export async function postJson<T>(
     req.destroy()
   }
 }
-const url:string='https://stevenjeow.github.io/launchlab-data/data/rockets.json'
+const url:string='https://data.launchlab.stevenjeow.com/data/rockets.json'
 interface RocketItem {
   id: string
   name: string
