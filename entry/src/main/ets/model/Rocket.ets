@@ -16,10 +16,6 @@ export interface IterationItem {
   year: string
   desc: string
   iterations: IterationItem[]
-  images?: string[]
-  thumbUrl?: string
-  imageSize?: number
-  thumbSize?: number
 }
 
 export interface Fairing {
@@ -64,6 +60,10 @@ export interface Rocket {
   stageDetail: StageItem[]
   fairing: Fairing
   iterations: IterationItem[]
+  images?: string[]
+  thumbUrl?: string
+  imageSize?: number
+  thumbSize?: number
 }
 
 export interface RocketFile {
