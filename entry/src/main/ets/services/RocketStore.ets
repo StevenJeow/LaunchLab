@@ -7,7 +7,7 @@ const DATA_URL: string = 'https://data.launchlab.stevenjeow.com/data/rockets.jso
 const STORE_NAME: string = 'launchlab_cache'
 const KEY_JSON: string = 'rockets_json'
 const KEY_TIME: string = 'rockets_time'
-const TTL: number = 24 * 60 * 60 * 1000
+const TTL: number = 0
 
 export class RocketStore {
   private static rockets: Rocket[] = []

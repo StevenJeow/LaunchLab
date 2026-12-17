@@ -45,6 +45,26 @@ struct RocketDetailPage {
           .width('100%')
           .aspectRatio(3 / 4)
           .objectFit(ImageFit.Cover)
+        Column() {
+          Text(this.rocket?.name)
+            .fontSize(26)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(Color.White)
+
+          Divider()
+            .width(40)
+            .strokeWidth(2)
+            .color('rgba(255,255,255,1.0)')
+            .margin({ top: 8, bottom: 8 })
+
+          Text(this.rocket?.description)
+            .fontSize(12)
+            .fontColor('rgba(255,255,255,0.75)')
+            .maxLines(2)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start)
+        .padding({ left: 20, right: 20, bottom: 20 })
         Button({type:ButtonType.Circle}){
           SymbolGlyph($r('sys.symbol.chevron_left'))
             .fontSize(22)
