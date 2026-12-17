@@ -69,6 +69,9 @@ interface RocketItem {
   description: string
   imageUrl: string
   flag:string
+  thumbUrl?: string
+  imageSize?: number
+  thumbSize?: number
 }
 interface RocketResponse {
   updated: string
@@ -82,7 +85,8 @@ struct SearchPage{
   @State keyword:string=''
   @State allRockets: RocketItem[] = []    // 全部数据
   @State results: RocketItem[] = []       // 搜索结果
-  @State loading: boolean = true          // 加载中
+  @State loading: boolean = true// 加载// 中
+
   aboutToAppear(): void {
     this.loadData()
   }
@@ -90,8 +94,10 @@ struct SearchPage{
   async loadData(): Promise<void> {
     try {
       await RocketStore.ensure(getContext(this))
-      this.allRockets = RocketStore.getAll()
-      this.results = RocketStore.getAll()
+      const list = RocketStore.getAll().slice()
+      list.sort((a: Rocket, b: Rocket) => (a.imageSize ?? 0) - (b.imageSize ?? 0))
+      this.allRockets = list
+      this.results = list
     } catch (e) {
       console.error('加载失败: ' + (e as Error).message)
     } finally {

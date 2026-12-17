@@ -15,6 +15,11 @@ export interface StageItem {
 export interface IterationItem {
   year: string
   desc: string
+  iterations: IterationItem[]
+  images?: string[]
+  thumbUrl?: string
+  imageSize?: number
+  thumbSize?: number
 }
 
 export interface Fairing {
