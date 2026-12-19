@@ -36,6 +36,21 @@ export class RocketStore {
     return RocketStore.task
   }
 
+  static async refresh(context: common.Context): Promise<boolean> {
+    try {
+      const text: string = await RocketStore.fetchText(DATA_URL)
+      RocketStore.apply(JSON.parse(text) as RocketFile)
+      const store = await preferences.getPreferences(context, STORE_NAME)
+      await store.put(KEY_JSON, text)
+      await store.put(KEY_TIME, Date.now())
+      await store.flush()
+      return true
+    } catch (e) {
+      console.error('刷新失败: ' + (e as Error).message)
+      return false
+    }
+  }
+
   static getAll(): Rocket[] {
     return RocketStore.rockets
   }

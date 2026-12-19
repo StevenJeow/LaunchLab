@@ -85,7 +85,9 @@ struct SearchPage{
   @State keyword:string=''
   @State allRockets: RocketItem[] = []    // 全部数据
   @State results: RocketItem[] = []       // 搜索结果
-  @State loading: boolean = true// 加载// 中
+  @State loading: boolean = true// 加载中
+  @State isRefreshing: boolean = false
+
 
   aboutToAppear(): void {
     this.loadData()
@@ -103,6 +105,12 @@ struct SearchPage{
     } finally {
       this.loading = false
     }
+  }
+
+  async onRefresh(): Promise<void> {
+    await RocketStore.refresh(getContext(this))
+    await this.loadData()      // 重新从 RocketStore 取列表
+    this.isRefreshing = false
   }
 
   doSearch(kw: string): void {
@@ -154,6 +162,7 @@ struct SearchPage{
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
       } else {
+        Refresh({ refreshing: $$this.isRefreshing }) {
         List({ space: 8 }) {
           ForEach(this.results, (item: RocketItem) => {
             ListItem() {
@@ -200,6 +209,9 @@ struct SearchPage{
         .layoutWeight(1)
         .padding({ left: 16, right: 16, top: 8 })
         .scrollBar(BarState.Off)
+
+        }
+        .onRefreshing(() => { this.onRefresh() })
       }
     }
     .padding({ top: 34 })
