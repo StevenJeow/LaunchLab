@@ -122,6 +122,7 @@ struct RocketDetailPage {
           .onClick(() => router.back())
 
         }
+        Blank().height(8)
         Column() {
           this.infoRow('名称', this.rocket?.name ?? '—')
           this.infoRow('国家', this.rocket?.country ?? '—')
@@ -130,7 +131,6 @@ struct RocketDetailPage {
           this.infoRow('直径', this.fmt(this.rocket?.diameter, 'm'))
           this.infoRow('LEO 运力', this.fmt(this.rocket?.leo, 'kg'))
         }
-        .width('100%')
         .padding({ left: 16, right: 16, top: 6, bottom: 6 })
         .backgroundColor($r('sys.color.comp_background_secondary'))
         .borderRadius(12)
