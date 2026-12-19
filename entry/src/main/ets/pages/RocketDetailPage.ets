@@ -89,18 +89,6 @@ struct RocketDetailPage {
             .width('100%')
             .aspectRatio(3 / 4)
             .objectFit(ImageFit.Cover)
-            .onClick(() => {
-              const list: string[] = (this.rocket && this.rocket.images && this.rocket.images.length > 0)
-                ? this.rocket.images
-                : (this.rocket ? [this.rocket.imageUrl] : [])
-              if (list.length === 0) {
-                return
-              }
-              router.pushUrl({
-                url: 'pages/ImagePreviewPage',
-                params: { images: list, index: 0 }
-              })
-            })
           Column() {
             Text(this.rocket?.name)
               .fontSize(26)

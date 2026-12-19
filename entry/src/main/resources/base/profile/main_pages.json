@@ -2,7 +2,6 @@
   "src": [
     "pages/Index",
     "pages/SearchPage",
-    "pages/RocketDetailPage",
-    "pages/ImagePreviewPage"
+    "pages/RocketDetailPage"
   ]
 }
