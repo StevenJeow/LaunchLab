@@ -33,6 +33,25 @@ struct RocketDetailPage {
     .padding({ top: 10, bottom: 10 })
   }
 
+  @Builder
+  infoRow(label: string, value: string) {
+    Row({space:8}) {
+      Text(label)
+        .fontSize(14)
+        .fontColor($r('sys.color.font_secondary'))
+        .width(80)
+      Text(value)
+        .fontSize(14)
+        .fontWeight(FontWeight.Medium)
+        .layoutWeight(1)
+        .textAlign(TextAlign.End)
+        .maxLines(2)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .width('100%')
+    .padding({ top: 10, bottom: 10 })
+  }
+
   aboutToAppear(): void {
     this.init()
   }
@@ -103,6 +122,19 @@ struct RocketDetailPage {
           .onClick(() => router.back())
 
         }
+        Column() {
+          this.infoRow('名称', this.rocket?.name ?? '—')
+          this.infoRow('国家', this.rocket?.country ?? '—')
+          this.infoRow('研制机构', this.rocket?.agency ?? this.rocket?.manufacturer ?? '—')
+          this.infoRow('高度', this.fmt(this.rocket?.height, 'm'))
+          this.infoRow('直径', this.fmt(this.rocket?.diameter, 'm'))
+          this.infoRow('LEO 运力', this.fmt(this.rocket?.leo, 'kg'))
+        }
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 6, bottom: 6 })
+        .backgroundColor($r('sys.color.comp_background_secondary'))
+        .borderRadius(12)
+        .margin({ top: 16, bottom: 24 })
       }
     }
     .width('100%')
