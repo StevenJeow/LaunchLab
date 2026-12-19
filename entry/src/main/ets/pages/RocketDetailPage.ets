@@ -10,6 +10,29 @@ struct RocketDetailPage {
   @State loading: boolean = true
   @State errMsg: string = ''
 
+  private fmt(v: number | undefined, unit: string): string {
+    if (v === undefined || v === null) {
+      return '—'
+    }
+    return v + ' ' + unit
+  }
+
+  @Builder
+  basicItem(label: string, value: string) {
+    Column() {
+      Text(label)
+        .fontSize(12)
+        .fontColor($r('sys.color.font_secondary'))
+      Text(value)
+        .fontSize(18)
+        .fontWeight(FontWeight.Medium)
+        .margin({ top: 4 })
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('50%')
+    .padding({ top: 10, bottom: 10 })
+  }
+
   aboutToAppear(): void {
     this.init()
   }
@@ -38,44 +61,53 @@ struct RocketDetailPage {
     this.rocket = r
     this.loading = false
   }
+
   build() {
-    Column(){
-      Stack({ alignContent: Alignment.BottomStart }){
-        Image(this.rocket?.imageUrl)
-          .width('100%')
-          .aspectRatio(3 / 4)
-          .objectFit(ImageFit.Cover)
-        Column() {
-          Text(this.rocket?.name)
-            .fontSize(26)
-            .fontWeight(FontWeight.Bold)
-            .fontColor(Color.White)
+    Scroll() {
+      Column() {
+        Stack({ alignContent: Alignment.BottomStart }) {
+          Image(this.rocket?.imageUrl)
+            .width('100%')
+            .aspectRatio(3 / 4)
+            .objectFit(ImageFit.Cover)
+          Column() {
+            Text(this.rocket?.name)
+              .fontSize(26)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(Color.White)
 
-          Divider()
-            .width(40)
-            .strokeWidth(2)
-            .color('rgba(255,255,255,1.0)')
-            .margin({ top: 8, bottom: 8 })
+            Divider()
+              .width(40)
+              .strokeWidth(2)
+              .color('rgba(255,255,255,1.0)')
+              .margin({ top: 8, bottom: 8 })
 
-          Text(this.rocket?.description)
-            .fontSize(12)
-            .fontColor('rgba(255,255,255,0.75)')
-            .maxLines(2)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            Text(this.rocket?.description)
+              .fontSize(12)
+              .fontColor('rgba(255,255,255,0.75)')
+              .maxLines(2)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+          }
+          .alignItems(HorizontalAlign.Start)
+          .padding({ left: 20, right: 20, bottom: 20 })
+
+          Button({ type: ButtonType.Circle }) {
+            SymbolGlyph($r('sys.symbol.chevron_left'))
+              .fontSize(22)
+              .fontColor(['#fff'])
+          }
+          .width(40)
+          .height(40)
+          .backgroundColor('rgba(0,0,0,0.35)')
+          .position({ left: 12, top: 34 })
+          .onClick(() => router.back())
+
         }
-        .alignItems(HorizontalAlign.Start)
-        .padding({ left: 20, right: 20, bottom: 20 })
-        Button({type:ButtonType.Circle}){
-          SymbolGlyph($r('sys.symbol.chevron_left'))
-            .fontSize(22)
-            .fontColor(['#fff'])
-        }
-        .width(40).height(40)
-        .backgroundColor('rgba(0,0,0,0.35)')
-        .position({ left: 12, top: 34 })
-        .onClick(()=>router.back())
-
       }
     }
+    .width('100%')
+    .height('100%')
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
   }
 }

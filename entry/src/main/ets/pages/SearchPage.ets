@@ -88,7 +88,6 @@ struct SearchPage{
   @State loading: boolean = true// 加载中
   @State isRefreshing: boolean = false
 
-
   aboutToAppear(): void {
     this.loadData()
   }
