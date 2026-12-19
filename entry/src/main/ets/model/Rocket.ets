@@ -7,6 +7,7 @@ export interface Rocket {
   agency: string
   description: string
   imageUrl: string
+  images?: string[]
   flag: string
   height: number
   diameter: number
