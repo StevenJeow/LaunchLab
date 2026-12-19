@@ -205,13 +205,15 @@ struct SearchPage{
         }
         .width('100%')
         .layoutWeight(1)
-        .padding({ left: 16, right: 16, top: 8 })
+        .padding({ left: 16, right: 16, top: 8, bottom : 16 })
         .scrollBar(BarState.Off)
 
         }
+        .layoutWeight(1)
         .onRefreshing(() => { this.onRefresh() })
       }
     }
     .padding({ top: 34 })
+    .height('100%')
   }
 }
