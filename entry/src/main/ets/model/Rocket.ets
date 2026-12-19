@@ -1,28 +1,3 @@
-export interface TimelineItem {
-  date: string
-  event: string
-}
-
-export interface StageItem {
-  name: string
-  count: string
-  engine: string
-  thrust: string
-  isp: string
-  burnTime: string
-}
-
-export interface IterationItem {
-  year: string
-  desc: string
-  iterations: IterationItem[]
-}
-
-export interface Fairing {
-  diameter: string
-  length: string
-}
-
 export interface Rocket {
   id: string
   name: string

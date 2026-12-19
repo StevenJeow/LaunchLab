@@ -1,6 +1,7 @@
 import {router} from '@kit.ArkUI'
 import http from '@ohos.net.http'
 import { RocketStore } from '../services/RocketStore'
+import { Rocket } from '../model/Rocket'
 
 /**
  * GET 请求，返回 JSON 对象
@@ -61,30 +62,12 @@ export async function postJson<T>(
   }
 }
 const url:string='https://data.launchlab.stevenjeow.com/data/rockets.json'
-interface RocketItem {
-  id: string
-  name: string
-  nameEn: string
-  country: string
-  description: string
-  imageUrl: string
-  flag:string
-  thumbUrl?: string
-  imageSize?: number
-  thumbSize?: number
-}
-interface RocketResponse {
-  updated: string
-  source: string
-  count: number
-  rockets: RocketItem[]
-}
 @Entry
 @Component
 struct SearchPage{
   @State keyword:string=''
-  @State allRockets: RocketItem[] = []    // 全部数据
-  @State results: RocketItem[] = []       // 搜索结果
+  @State allRockets: Rocket[] = []    // 全部数据
+  @State results: Rocket[] = []       // 搜索结果
   @State loading: boolean = true// 加载中
   @State isRefreshing: boolean = false
 
@@ -162,7 +145,7 @@ struct SearchPage{
       } else {
         Refresh({ refreshing: $$this.isRefreshing }) {
         List({ space: 8 }) {
-          ForEach(this.results, (item: RocketItem) => {
+          ForEach(this.results, (item: Rocket) => {
             ListItem() {
               Row() {
                 Image(item.imageUrl)
@@ -201,7 +184,7 @@ struct SearchPage{
                 router.pushUrl({ url: 'pages/RocketDetailPage', params: { id: item.id } })
               })
             }
-          }, (item: RocketItem) => item.id)
+          }, (item: Rocket) => item.id)
         }
         .width('100%')
         .layoutWeight(1)
