@@ -134,12 +134,13 @@ struct RocketDetailPage {
         .padding({ left: 16, right: 16, top: 6, bottom: 6 })
         .backgroundColor($r('sys.color.comp_background_secondary'))
         .borderRadius(12)
-        .margin({ top: 16, bottom: 24 })
+        .margin({ left : 16, right : 16, top: 16, bottom: 24 })
       }
     }
     .width('100%')
     .height('100%')
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
   }
 }

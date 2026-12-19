@@ -96,7 +96,6 @@ struct SearchPage{
     try {
       await RocketStore.ensure(getContext(this))
       const list = RocketStore.getAll().slice()
-      list.sort((a: RocketItem, b: RocketItem) => (a.imageSize ?? 0) - (b.imageSize ?? 0))
       this.allRockets = list
       this.results = list
     } catch (e) {
